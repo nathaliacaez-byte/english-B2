@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English B2 - Plataforma Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .module {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .module:hover {
+            background: #f8f9ff;
+            border-left-color: #667eea;
+        }
+
+        .module.active {
+            background: #667eea;
+            color: white;
+            border-left-color: #764ba2;
+        }
+
+        .module.completed {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .module-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .module-progress {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .content-area {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .lesson-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .lesson-header h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .exercise-card {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e7ff;
+        }
+
+        .exercise-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: #4caf50;
+            color: white;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #f44336;
+            color: white;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .vocabulary-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .vocabulary-word {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .vocabulary-translation {
+            color: #666;
+        }
+
+        .vocabulary-example {
+            font-style: italic;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .audio-player {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #e0e7ff;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        .speaking-exercise {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e0e7ff;
+            margin: 20px 0;
+        }
+
+        .record-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f44336;
+            color: white;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .record-btn.recording {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .feedback.success {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .feedback.error {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            color: #c62828;
+            display: block;
+        }
+
+        .feedback.info {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            color: #1565c0;
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .writing-area {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+        }
+
+        .writing-area:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grammar-rule {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .grammar-rule h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .example-box {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 5px;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 English Learning Platform - Nivel B2</h1>
+            <p>Tu camino personalizado hacia la fluidez en inglés</p>
+            
+            <div class="progress-overview" id="statsOverview">
+                <div class="stat-card">
+                    <h3 id="totalProgress">0%</h3>
+                    <p>Progreso Total</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completedLessons">0</h3>
+                    <p>Lecciones Completadas</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="studyStreak">0</h3>
+                    <p>Días Consecutivos</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="vocabularyCount">0</h3>
+                    <p>Palabras Aprendidas</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>📚 Plan de Estudios</h2>
+                <div id="modulesList"></div>
+            </div>
+
+            <div class="content-area">
+                <div id="lessonContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Curriculum completo B2
+        const curriculum = {
+            modules: [
+                {
+                    id: 1,
+                    title: "Grammar Foundations",
+                    icon: "📖",
+                    lessons: [
+                        {
+                            id: "g1",
+                            title: "Present Perfect vs Past Simple",
+                            type: "grammar",
+                            content: {
+                                explanation: "El Present Perfect conecta el pasado con el presente, mientras que el Past Simple habla de acciones terminadas.",
+                                rules: [
+                                    {
+                                        title: "Present Perfect (have/has + past participle)",
+                                        examples: [
+                                            "I have lived in Spain for 5 years. (Todavía vivo aquí)",
+                                            "She has visited Paris three times. (Experiencia de vida)",
+                                            "Have you ever tried sushi? (Experiencia hasta ahora)"
+                                        ]
+                                    },
+                                    {
+                                        title: "Past Simple (verb + ed / irregular)",
+                                        examples: [
+                                            "I lived in Madrid from 2015 to 2020. (Ya no vivo allí)",
+                                            "She visited Paris last year. (Tiempo específico)",
+                                            "Did you try the new restaurant yesterday?"
+                                        ]
+                                    }
+                                ],
+                                exercises: [
+                                    {
+                                        question: "I ___ (never/be) to Japan.",
+                                        options: ["have never been", "never was", "never been", "was never"],
+                                        correct: 0
+                                    },
+                                    {
+                                        question: "She ___ (finish) her homework two hours ago.",
+                                        options: ["has finished", "finished", "have finished", "finishing"],
+                                        correct: 1
+                                    },
+                                    {
+                                        question: "___ you ever ___ (meet) a celebrity?",
+                                        options: ["Did/meet", "Have/met", "Do/meet", "Have/meet"],
+                                        correct: 1
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "g2",
+                            title: "Conditionals (0, 1st, 2nd, 3rd)",
+                            type: "grammar",
+                            content: {
+                                explanation: "Los condicionales expresan situaciones hipotéticas y sus resultados.",
+                                rules: [
+                                    {
+                                        title: "Zero Conditional (verdades universales)",
+                                        examples: [
+                                            "If you heat water to 100°C, it boils.",
+                                            "When I'm tired, I drink coffee."
+                                        ]
+                                    },
+                                    {
+                                        title: "First Conditional (futuro probable)",
+                                        examples: [
+                                            "If it rains tomorrow, I'll stay home.",
+                                            "If you study hard, you will pass the exam."
+                                        ]
+                                    },
+                                    {
+                                        title: "Second Conditional (situación hipotética presente)",
+                                        examples: [
+                                            "If I won the lottery, I would travel the world.",
+                                            "If I were you, I would apologize."
+                                        ]
+                                    },
+                                    {
+                                        title: "Third Conditional (pasado hipotético)",
+                                        examples: [
+                                            "If I had studied harder, I would have passed.",
+                                            "If she had known, she wouldn't have come."
+                                        ]
+                                    }
+                                ],
+                                exercises: [
+                                    {
+                                        question: "If I ___ (have) more time, I would learn another language.",
+                                        options: ["have", "had", "would have", "will have"],
+                                        correct: 1
+                                    },
+                                    {
+                                        question: "If you ___ (not/water) plants, they die.",
+                                        options: ["don't water", "didn't water", "won't water", "wouldn't water"],
+                                        correct: 0
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "g3",
+                            title: "Passive Voice",
+                            type: "grammar",
+                            content: {
+                                explanation: "La voz pasiva se usa cuando el enfoque está en la acción, no en quién la hace.",
+                                rules: [
+                                    {
+                                        title: "Estructura: be + past participle",
+                                        examples: [
+                                            "Active: Shakespeare wrote Hamlet. → Passive: Hamlet was written by Shakespeare.",
+                                            "Active: They are building a new hospital. → Passive: A new hospital is being built.",
+                                            "Active: Someone has stolen my bike. → Passive: My bike has been stolen."
+                                        ]
+                                    }
+                                ],
+                                exercises: [
+                                    {
+                                        question: "The letter ___ yesterday.",
+                                        options: ["was sent", "is sent", "has sent", "sent"],
+                                        correct: 0
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Essential Vocabulary",
+                    icon: "💬",
+                    lessons: [
+                        {
+                            id: "v1",
+                            title: "Business & Work",
+                            type: "vocabulary",
+                            content: {
+                                words: [
+                                    { word: "deadline", translation: "fecha límite", example: "The deadline for the project is next Friday.", category: "work" },
+                                    { word: "achievement", translation: "logro", example: "Getting promoted was a great achievement.", category: "work" },
+                                    { word: "colleague", translation: "colega", example: "My colleagues are very supportive.", category: "work" },
+                                    { word: "resign", translation: "renunciar", example: "She decided to resign from her position.", category: "work" },
+                                    { word: "salary", translation: "salario", example: "They offered me a competitive salary.", category: "work" },
+                                    { word: "responsibilities", translation: "responsabilidades", example: "My job responsibilities include managing a team.", category: "work" },
+                                    { word: "promote", translation: "promover", example: "They promoted her to manager.", category: "work" },
+                                    { word: "schedule", translation: "horario", example: "My work schedule is very flexible.", category: "work" }
+                                ],
+                                exercises: [
+                                    {
+                                        question: "Complete: I need to finish this report before the ___.",
+                                        options: ["deadline", "salary", "colleague", "schedule"],
+                                        correct: 0
+                                    },
+                                    {
+                                        question: "What's the opposite of 'hire'?",
+                                        options: ["promote", "resign", "fire", "schedule"],
+                                        correct: 2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "v2",
+                            title: "Travel & Tourism",
+                            type: "vocabulary",
+                            content: {
+                                words: [
+                                    { word: "accommodation", translation: "alojamiento", example: "We need to book accommodation for our trip.", category: "travel" },
+                                    { word: "itinerary", translation: "itinerario", example: "Here's our travel itinerary for the week.", category: "travel" },
+                                    { word: "destination", translation: "destino", example: "Paris is a popular tourist destination.", category: "travel" },
+                                    { word: "luggage", translation: "equipaje", example: "Don't forget to check your luggage.", category: "travel" },
+                                    { word: "boarding pass", translation: "tarjeta de embarque", example: "Please show your boarding pass at the gate.", category: "travel" },
+                                    { word: "delayed", translation: "retrasado", example: "Our flight has been delayed by two hours.", category: "travel" }
+                                ],
+                                exercises: [
+                                    {
+                                        question: "A document you need to board a plane:",
+                                        options: ["luggage", "boarding pass", "itinerary", "accommodation"],
+                                        correct: 1
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "v3",
+                            title: "Emotions & Feelings",
+                            type: "vocabulary",
+                            content: {
+                                words: [
+                                    { word: "overwhelmed", translation: "abrumado", example: "I feel overwhelmed with all this work.", category: "emotions" },
+                                    { word: "relieved", translation: "aliviado", example: "I was relieved when I heard the good news.", category: "emotions" },
+                                    { word: "frustrated", translation: "frustrado", example: "He gets frustrated when things don't go as planned.", category: "emotions" },
+                                    { word: "anxious", translation: "ansioso", example: "She feels anxious before exams.", category: "emotions" },
+                                    { word: "content", translation: "satisfecho", example: "I'm content with my life right now.", category: "emotions" },
+                                    { word: "thrilled", translation: "emocionado", example: "We were thrilled to win the competition.", category: "emotions" }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "Listening Skills",
+                    icon: "🎧",
+                    lessons: [
+                        {
+                            id: "l1",
+                            title: "Everyday Conversations",
+                            type: "listening",
+                            content: {
+                                audioText: "A: Hi Sarah! How was your weekend?\nB: It was fantastic! I went hiking in the mountains with some friends. The weather was perfect.\nA: That sounds amazing! I wish I had joined you. I just stayed home and watched movies.\nB: Well, next time you should come with us. We're planning another trip next month.",
+                                questions: [
+                                    {
+                                        question: "What did Sarah do on the weekend?",
+                                        options: ["Watched movies", "Went hiking", "Stayed at home", "Visited friends"],
+                                        correct: 1
+                                    },
+                                    {
+                                        question: "How was the weather?",
+                                        options: ["Rainy", "Perfect", "Cold", "Not mentioned"],
+                                        correct: 1
+                                    },
+                                    {
+                                        question: "When is the next trip planned?",
+                                        options: ["This weekend", "Next week", "Next month", "Not mentioned"],
+                                        correct: 2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "l2",
+                            title: "News & Current Events",
+                            type: "listening",
+                            content: {
+                                audioText: "Good evening. In today's top story, scientists have announced a breakthrough in renewable energy technology. The new solar panels are 40% more efficient than previous models and could significantly reduce energy costs for households. The technology is expected to be available commercially within the next two years. Environmental groups have welcomed the news, saying it represents an important step in the fight against climate change.",
+                                questions: [
+                                    {
+                                        question: "What is the main topic of the news?",
+                                        options: ["Climate change", "Solar panel technology", "Energy costs", "Environmental groups"],
+                                        correct: 1
+                                    },
+                                    {
+                                        question: "How much more efficient are the new solar panels?",
+                                        options: ["20%", "30%", "40%", "50%"],
+                                        correct: 2
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Speaking Practice",
+                    icon: "🗣️",
+                    lessons: [
+                        {
+                            id: "s1",
+                            title: "Pronunciation & Intonation",
+                            type: "speaking",
+                            content: {
+                                exercises: [
+                                    {
+                                        prompt: "Repeat this sentence with correct intonation:",
+                                        text: "I can't believe you've never been to London!",
+                                        tips: "Emphasize 'can't believe' and rise in pitch on 'never'"
+                                    },
+                                    {
+                                        prompt: "Practice this tongue twister:",
+                                        text: "She sells seashells by the seashore.",
+                                        tips: "Focus on the 's' and 'sh' sounds"
+                                    },
+                                    {
+                                        prompt: "Say this question naturally:",
+                                        text: "Would you mind if I opened the window?",
+                                        tips: "Polite intonation, rise at the end"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            id: "s2",
+                            title: "Conversation Starters",
+                            type: "speaking",
+                            content: {
+                                exercises: [
+                                    {
+                                        prompt: "Respond to this question (30-60 seconds):",
+                                        text: "Tell me about a memorable experience from your childhood.",
+                                        tips: "Use past tenses, describe feelings and details"
+                                    },
+                                    {
+                                        prompt: "Give your opinion (45-90 seconds):",
+                                        text: "Do you think technology has improved our lives? Why or why not?",
+                                        tips: "Give examples, use linking words (however, moreover, on the other hand)"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Writing Skills",
+                    icon: "✍️",
+                    lessons: [
+                        {
+                            id: "w1",
+                            title: "Formal Emails",
+                            type: "writing",
+                            content: {
+                                model: "Dear Mr. Johnson,\n\nI am writing to inquire about the position advertised on your website. I have over five years of experience in digital marketing and believe I would be an excellent fit for your team.\n\nI have attached my CV for your consideration and would welcome the opportunity to discuss my application further.\n\nI look forward to hearing from you.\n\nYours sincerely,\nJohn Smith",
+                                prompt: "Write a formal email applying for a job (120-150 words)",
+                                keyPhrases: ["I am writing to...", "I would like to...", "I look forward to...", "Yours sincerely"]
+                            }
+                        },
+                        {
+                            id: "w2",
+                            title: "Opinion Essays",
+                            type: "writing",
+                            content: {
+                                structure: [
+                                    "Introduction: State the topic and your opinion",
+                                    "Body 1: First argument with examples",
+                                    "Body 2: Second argument with examples",
+                                    "Body 3: Counter-argument and refutation",
+                                    "Conclusion: Summarize your opinion"
+                                ],
+                                prompt: "Write an essay: 'Is social media beneficial or harmful to society?' (250-300 words)",
+                                usefulPhrases: [
+                                    "In my opinion...",
+                                    "On the one hand... On the other hand...",
+                                    "Furthermore/Moreover/In addition",
+                                    "However/Nevertheless/Despite this",
+                                    "To conclude/In conclusion"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "Phrasal Verbs & Idioms",
+                    icon: "🎯",
+                    lessons: [
+                        {
+                            id: "p1",
+                            title: "Common Phrasal Verbs",
+                            type: "vocabulary",
+                            content: {
+                                words: [
+                                    { word: "give up", translation: "rendirse", example: "Don't give up! Keep trying.", category: "phrasal" },
+                                    { word: "look after", translation: "cuidar", example: "Can you look after my dog this weekend?", category: "phrasal" },
+                                    { word: "put off", translation: "posponer", example: "We had to put off the meeting until next week.", category: "phrasal" },
+                                    { word: "run into", translation: "encontrarse con", example: "I ran into an old friend at the supermarket.", category: "phrasal" },
+                                    { word: "get over", translation: "superar", example: "It took me months to get over the breakup.", category: "phrasal" },
+                                    { word: "look forward to", translation: "esperar con ansias", example: "I'm looking forward to the holidays.", category: "phrasal" }
+                                ]
+                            }
+                        },
+                        {
+                            id: "p2",
+                            title: "Essential Idioms",
+                            type: "vocabulary",
+                            content: {
+                                words: [
+                                    { word: "break the ice", translation: "romper el hielo", example: "He told a joke to break the ice.", category: "idiom" },
+                                    { word: "piece of cake", translation: "muy fácil", example: "The exam was a piece of cake!", category: "idiom" },
+                                    { word: "hit the books", translation: "estudiar mucho", example: "I need to hit the books for my finals.", category: "idiom" },
+                                    { word: "cost an arm and a leg", translation: "costar muchísimo", example: "That car costs an arm and a leg!", category: "idiom" },
+                                    { word: "under the weather", translation: "enfermo", example: "I'm feeling a bit under the weather today.", category: "idiom" }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Estado de la aplicación
+        let appState = {
+            currentModule: 1,
+            currentLesson: "g1",
+            progress: {},
+            stats: {
+                totalProgress: 0,
+                completedLessons: 0,
+                studyStreak: 0,
+                vocabularyCount: 0,
+                lastStudyDate: null
+            },
+            answers: {}
+        };
+
+        // Cargar progreso desde localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('englishB2Progress');
+            if (saved) {
+                appState = JSON.parse(saved);
+                updateStats();
+            }
+            updateStreak();
+        }
+
+        // Guardar progreso
+        function saveProgress() {
+            localStorage.setItem('englishB2Progress', JSON.stringify(appState));
+        }
+
+        // Actualizar racha de estudio
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastDate = appState.stats.lastStudyDate;
+            
+            if (lastDate === today) {
+                return; // Ya estudiaste hoy
+            }
+            
+            if (lastDate) {
+                const last = new Date(lastDate);
+                const now = new Date();
+                const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 1) {
+                    appState.stats.studyStreak++;
+                } else if (diffDays > 1) {
+                    appState.stats.studyStreak = 1;
+                }
+            } else {
+                appState.stats.studyStreak = 1;
+            }
+            
+            appState.stats.lastStudyDate = today;
+            saveProgress();
+            updateStats();
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            document.getElementById('totalProgress').textContent = appState.stats.totalProgress + '%';
+            document.getElementById('completedLessons').textContent = appState.stats.completedLessons;
+            document.getElementById('studyStreak').textContent = appState.stats.studyStreak;
+            document.getElementById('vocabularyCount').textContent = appState.stats.vocabularyCount;
+        }
+
+        // Renderizar módulos
+        function renderModules() {
+            const modulesList = document.getElementById('modulesList');
+            modulesList.innerHTML = curriculum.modules.map(module => {
+                const completed = module.lessons.filter(l => appState.progress[l.id]?.completed).length;
+                const total = module.lessons.length;
+                const isActive = module.id === appState.currentModule;
+                
+                return `
+                    <div class="module ${isActive ? 'active' : ''} ${completed === total ? 'completed' : ''}" 
+                         onclick="selectModule(${module.id})">
+                        <div class="module-title">${module.icon} ${module.title}</div>
+                        <div class="module-progress">${completed}/${total} lecciones</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(completed/total)*100}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Seleccionar módulo
+        function selectModule(moduleId) {
+            appState.currentModule = moduleId;
+            const module = curriculum.modules.find(m => m.id === moduleId);
+            if (module && module.lessons.length > 0) {
+                appState.currentLesson = module.lessons[0].id;
+                renderLesson();
+            }
+            renderModules();
+        }
+
+        // Renderizar lección según tipo
+        function renderLesson() {
+            const module = curriculum.modules.find(m => m.id === appState.currentModule);
+            const lesson = module.lessons.find(l => l.id === appState.currentLesson);
+            const content = document.getElementById('lessonContent');
+
+            if (!lesson) return;
+
+            let html = `
+                <div class="lesson-header">
+                    <h2>${lesson.title}</h2>
+                    <div class="tab-container">
+            `;
+
+            // Tabs para navegar entre lecciones del módulo
+            module.lessons.forEach(l => {
+                html += `<button class="tab ${l.id === lesson.id ? 'active' : ''}" 
+                               onclick="changeLesson('${l.id}')">${l.title}</button>`;
+            });
+
+            html += `</div></div>`;
+
+            // Renderizar según tipo de lección
+            if (lesson.type === 'grammar') {
+                html += renderGrammarLesson(lesson);
+            } else if (lesson.type === 'vocabulary') {
+                html += renderVocabularyLesson(lesson);
+            } else if (lesson.type === 'listening') {
+                html += renderListeningLesson(lesson);
+            } else if (lesson.type === 'speaking') {
+                html += renderSpeakingLesson(lesson);
+            } else if (lesson.type === 'writing') {
+                html += renderWritingLesson(lesson);
+            }
+
+            content.innerHTML = html;
+        }
+
+        // Renderizar lección de gramática
+        function renderGrammarLesson(lesson) {
+            let html = `<div class="exercise-card">
+                <h3>📖 Explicación</h3>
+                <p>${lesson.content.explanation}</p>
+            </div>`;
+
+            lesson.content.rules.forEach(rule => {
+                html += `<div class="grammar-rule">
+                    <h4>${rule.title}</h4>`;
+                rule.examples.forEach(ex => {
+                    html += `<div class="example-box">✓ ${ex}</div>`;
+                });
+                html += `</div>`;
+            });
+
+            html += `<div class="exercise-card">
+                <h3>✏️ Práctica</h3>`;
+            
+            lesson.content.exercises.forEach((ex, idx) => {
+                html += `
+                    <div class="question">
+                        <p><strong>${idx + 1}. ${ex.question}</strong></p>
+                        <div class="options">
+                            ${ex.options.map((opt, i) => 
+                                `<div class="option" onclick="checkAnswer('${lesson.id}', ${idx}, ${i})">${opt}</div>`
+                            ).join('')}
+                        </div>
+                        <div id="feedback-${idx}" class="feedback"></div>
+                    </div>
+                `;
+            });
+
+            html += `<div class="button-group">
+                <button class="btn btn-primary" onclick="completeLesson()">Marcar como Completada</button>
+            </div></div>`;
+
+            return html;
+        }
+
+        // Renderizar lección de vocabulario
+        function renderVocabularyLesson(lesson) {
+            let html = `<div class="exercise-card">
+                <h3>📚 Vocabulario Nuevo</h3>`;
+
+            if (lesson.content.words) {
+                lesson.content.words.forEach(item => {
+                    html += `
+                        <div class="vocabulary-item">
+                            <div class="vocabulary-word">${item.word}</div>
+                            <div class="vocabulary-translation">${item.translation}</div>
+                            <div class="vocabulary-example">"${item.example}"</div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div>`;
+
+            if (lesson.content.exercises) {
+                html += `<div class="exercise-card">
+                    <h3>✏️ Ejercicios</h3>`;
+                
+                lesson.content.exercises.forEach((ex, idx) => {
+                    html += `
+                        <div class="question">
+                            <p><strong>${ex.question}</strong></p>
+                            <div class="options">
+                                ${ex.options.map((opt, i) => 
+                                    `<div class="option" onclick="checkAnswer('${lesson.id}', ${idx}, ${i})">${opt}</div>`
+                                ).join('')}
+                            </div>
+                            <div id="feedback-${idx}" class="feedback"></div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            }
+
+            html += `<div class="button-group">
+                <button class="btn btn-primary" onclick="completeLesson()">Marcar como Completada</button>
+            </div>`;
+
+            return html;
+        }
+
+        // Renderizar lección de listening
+        function renderListeningLesson(lesson) {
+            let html = `<div class="exercise-card">
+                <h3>🎧 Audio</h3>
+                <div class="audio-player">
+                    <div class="audio-controls">
+                        <button class="play-btn" onclick="speakText('${lesson.content.audioText.replace(/'/g, "\\'")}')">▶️</button>
+                        <span>Click para escuchar el audio</span>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9ff; border-radius: 10px;">
+                    <details>
+                        <summary style="cursor: pointer; font-weight: bold;">Ver transcripción</summary>
+                        <p style="margin-top: 10px; white-space: pre-line;">${lesson.content.audioText}</p>
+                    </details>
+                </div>
+            </div>`;
+
+            html += `<div class="exercise-card">
+                <h3>❓ Preguntas de Comprensión</h3>`;
+
+            lesson.content.questions.forEach((q, idx) => {
+                html += `
+                    <div class="question">
+                        <p><strong>${idx + 1}. ${q.question}</strong></p>
+                        <div class="options">
+                            ${q.options.map((opt, i) => 
+                                `<div class="option" onclick="checkAnswer('${lesson.id}', ${idx}, ${i})">${opt}</div>`
+                            ).join('')}
+                        </div>
+                        <div id="feedback-${idx}" class="feedback"></div>
+                    </div>
+                `;
+            });
+
+            html += `<div class="button-group">
+                <button class="btn btn-primary" onclick="completeLesson()">Marcar como Completada</button>
+            </div></div>`;
+
+            return html;
+        }
+
+        // Renderizar lección de speaking
+        function renderSpeakingLesson(lesson) {
+            let html = `<div class="exercise-card">
+                <h3>🗣️ Práctica de Pronunciación</h3>
+                <p style="margin-bottom: 20px;">Practica estos ejercicios en voz alta. Intenta grabar tu voz y escúchate.</p>`;
+
+            lesson.content.exercises.forEach((ex, idx) => {
+                html += `
+                    <div class="speaking-exercise">
+                        <p><strong>${ex.prompt}</strong></p>
+                        <div style="background: #667eea; color: white; padding: 20px; border-radius: 10px; margin: 15px 0; font-size: 1.2em;">
+                            "${ex.text}"
+                        </div>
+                        <p style="color: #666; font-style: italic;">💡 Tip: ${ex.tips}</p>
+                        <div style="margin-top: 15px;">
+                            <button class="play-btn" onclick="speakText('${ex.text.replace(/'/g, "\\'")}')">🔊</button>
+                            <span style="margin-left: 10px;">Escuchar ejemplo</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="feedback info">
+                    <strong>💡 Consejo:</strong> Graba tu voz con tu teléfono y compárala con el audio. 
+                    Practica cada día para mejorar tu pronunciación y fluidez.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="completeLesson()">Marcar como Completada</button>
+                </div>
+            </div>`;
+
+            return html;
+        }
+
+        // Renderizar lección de writing
+        function renderWritingLesson(lesson) {
+            let html = `<div class="exercise-card">
+                <h3>✍️ Escritura</h3>`;
+
+            if (lesson.content.model) {
+                html += `
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h4>Modelo de ejemplo:</h4>
+                        <pre style="white-space: pre-wrap; font-family: inherit;">${lesson.content.model}</pre>
+                    </div>
+                `;
+            }
+
+            if (lesson.content.structure) {
+                html += `
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #667eea;">
+                        <h4>Estructura recomendada:</h4>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            ${lesson.content.structure.map(s => `<li style="margin: 5px 0;">${s}</li>`).join('')}
+                        </ol>
+                    </div>
+                `;
+            }
+
+            if (lesson.content.usefulPhrases || lesson.content.keyPhrases) {
+                const phrases = lesson.content.usefulPhrases || lesson.content.keyPhrases;
+                html += `
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                        <h4>Frases útiles:</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            ${phrases.map(p => `<li style="margin: 5px 0;">${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div>
+                    <h4>${lesson.content.prompt}</h4>
+                    <textarea class="writing-area" id="writingArea" placeholder="Escribe tu respuesta aquí..."></textarea>
+                    <div style="margin-top: 10px; color: #666; font-size: 0.9em;">
+                        Palabras: <span id="wordCount">0</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="saveWriting()">💾 Guardar Borrador</button>
+                    <button class="btn btn-primary" onclick="completeLesson()">Marcar como Completada</button>
+                </div>
+            </div>`;
+
+            setTimeout(() => {
+                const textarea = document.getElementById('writingArea');
+                if (textarea) {
+                    // Cargar borrador si existe
+                    const saved = localStorage.getItem(`writing-${lesson.id}`);
+                    if (saved) textarea.value = saved;
+                    
+                    textarea.addEventListener('input', () => {
+                        const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                        document.getElementById('wordCount').textContent = words;
+                    });
+                }
+            }, 100);
+
+            return html;
+        }
+
+        // Guardar escritura
+        function saveWriting() {
+            const textarea = document.getElementById('writingArea');
+            if (textarea) {
+                localStorage.setItem(`writing-${appState.currentLesson}`, textarea.value);
+                showFeedback('success', '✅ Borrador guardado exitosamente');
+            }
+        }
+
+        // Cambiar lección
+        function changeLesson(lessonId) {
+            appState.currentLesson = lessonId;
+            renderLesson();
+        }
+
+        // Verificar respuesta
+        function checkAnswer(lessonId, questionIdx, selectedIdx) {
+            const module = curriculum.modules.find(m => m.id === appState.currentModule);
+            const lesson = module.lessons.find(l => l.id === lessonId);
+            
+            let exercises;
+            if (lesson.type === 'listening') {
+                exercises = lesson.content.questions;
+            } else {
+                exercises = lesson.content.exercises;
+            }
+            
+            const question = exercises[questionIdx];
+            const options = document.querySelectorAll(`#feedback-${questionIdx}`).forEach(el => {
+                el.previousElementSibling.querySelectorAll('.option').forEach((opt, i) => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                    if (i === selectedIdx) {
+                        opt.classList.add('selected');
+                        if (i === question.correct) {
+                            opt.classList.add('correct');
+                            opt.classList.remove('selected');
+                        } else {
+                            opt.classList.add('incorrect');
+                        }
+                    }
+                    if (i === question.correct && i !== selectedIdx) {
+                        opt.classList.add('correct');
+                    }
+                });
+            });
+
+            const feedback = document.getElementById(`feedback-${questionIdx}`);
+            if (selectedIdx === question.correct) {
+                feedback.className = 'feedback success';
+                feedback.textContent = '✅ ¡Correcto! Excelente trabajo.';
+            } else {
+                feedback.className = 'feedback error';
+                feedback.textContent = `❌ Incorrecto. La respuesta correcta es: ${question.options[question.correct]}`;
+            }
+
+            // Guardar respuesta
+            if (!appState.answers[lessonId]) appState.answers[lessonId] = {};
+            appState.answers[lessonId][questionIdx] = selectedIdx === question.correct;
+            saveProgress();
+        }
+
+        // Completar lección
+        function completeLesson() {
+            if (!appState.progress[appState.currentLesson]) {
+                appState.progress[appState.currentLesson] = {};
+            }
+            
+            appState.progress[appState.currentLesson].completed = true;
+            appState.stats.completedLessons++;
+            
+            // Actualizar vocabulario aprendido
+            const module = curriculum.modules.find(m => m.id === appState.currentModule);
+            const lesson = module.lessons.find(l => l.id === appState.currentLesson);
+            if (lesson.type === 'vocabulary' && lesson.content.words) {
+                appState.stats.vocabularyCount += lesson.content.words.length;
+            }
+            
+            // Calcular progreso total
+            const totalLessons = curriculum.modules.reduce((sum, m) => sum + m.lessons.length, 0);
+            appState.stats.totalProgress = Math.round((appState.stats.completedLessons / totalLessons) * 100);
+            
+            saveProgress();
+            updateStats();
+            renderModules();
+            
+            showFeedback('success', '🎉 ¡Lección completada! Excelente progreso.');
+            
+            // Avanzar a la siguiente lección si existe
+            const currentModuleLessons = module.lessons;
+            const currentIndex = currentModuleLessons.findIndex(l => l.id === appState.currentLesson);
+            if (currentIndex < currentModuleLessons.length - 1) {
+                setTimeout(() => {
+                    if (confirm('¿Quieres continuar con la siguiente lección?')) {
+                        changeLesson(currentModuleLessons[currentIndex + 1].id);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Mostrar feedback
+        function showFeedback(type, message) {
+            const existing = document.querySelector('.feedback.' + type);
+            if (existing) {
+                existing.textContent = message;
+                return;
+            }
+            
+            const feedback = document.createElement('div');
+            feedback.className = `feedback ${type}`;
+            feedback.textContent = message;
+            document.querySelector('.content-area').prepend(feedback);
+            
+            setTimeout(() => feedback.remove(), 5000);
+        }
+
+        // Text-to-speech
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Lo siento, tu navegador no soporta text-to-speech. Intenta practicar leyendo en voz alta.');
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            renderModules();
+            renderLesson();
+        });
+    </script>
+</body>
+</html>
